@@ -1,9 +1,9 @@
 {
   "identifier": "com.breeze.bob.translator",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "category": "translate",
   "name": "Breeze",
-  "summary": "零思考极简 AI 翻译插件：自动补全接口、最低思考提速、上游模型查询与原生词典卡片",
+  "summary": "零思考极简 AI 翻译：自动补全接口、思考提速与词典卡片",
   "author": "pipi242526",
   "homepage": "https://github.com/pipi242526/bob-plugin-breeze",
   "appcast": "https://raw.githubusercontent.com/pipi242526/bob-plugin-breeze/main/appcast.json",
@@ -70,7 +70,7 @@
       "identifier": "apiKey",
       "type": "text",
       "title": "API Key",
-      "desc": "支持英文逗号分隔多 Key 自动故障切换",
+      "desc": "支持逗号或换行分隔多 Key，异常时自动切换",
       "textConfig": {
         "type": "secure",
         "placeholderText": "填写 API Key（本地模型可留空）"
@@ -90,17 +90,17 @@
       "identifier": "model",
       "type": "text",
       "title": "模型名称",
-      "desc": "翻译框输入 @models 查可用模型，@ping 测速与思考状态",
+      "desc": "翻译框输入 @models 查模型 · @ping 测速 · @help 看全部命令",
       "textConfig": {
         "type": "visible",
-        "placeholderText": "如 gpt-6.1-sol / claude-sonnet-4-6 / gemini-2.5-flash"
+        "placeholderText": "如 deepseek-chat / claude-sonnet-4-6 / gemini-2.5-flash"
       }
     },
     {
       "identifier": "reasoning",
       "type": "menu",
       "title": "思考模式",
-      "desc": "自动探测并记忆模型最低思考档位，提速且不报错",
+      "desc": "极速档自动探测最低思考档提速；精译/润色可选低或中档",
       "defaultValue": "off",
       "menuValues": [
         {
@@ -161,7 +161,7 @@
       "desc": "支持 $sourceLang、$targetLang、$sourceTag；不写标签也能直接输出",
       "textConfig": {
         "type": "visible",
-        "height": 72,
+        "height": 56,
         "keyWords": ["$sourceLang", "$targetLang", "$sourceTag"],
         "placeholderText": "选填，留空开箱即用；填写后替换内置提示词"
       }

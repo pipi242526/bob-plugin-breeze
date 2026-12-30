@@ -327,7 +327,7 @@ export function parseConfig(
   if (requireModel && !model) {
     throw paramError(
       "请填写模型名称",
-      "可输入如 gpt-6-astra / glm-5.3-flash / claude-sonnet-4-6，或在翻译框输入 @models 查询可用模型。"
+      "可输入如 deepseek-chat / claude-sonnet-4-6 / gemini-2.5-flash，或在翻译框输入 @models 查询可用模型。"
     );
   }
 

@@ -92,8 +92,8 @@ export function formatHttpError(
   if (statusCode === 401 || statusCode === 403) {
     return {
       type: "secretKey",
-      message: "API Key 无效、已过期或权限不足",
-      addition: additionBase || `HTTP ${statusCode}`
+      message: "API Key 无效、已过期或无权访问该模型",
+      addition: `${additionBase || `HTTP ${statusCode}`} · 中转站请确认该 Key 已勾选当前模型权限`
     };
   }
 
