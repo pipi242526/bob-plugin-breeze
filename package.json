@@ -1,0 +1,21 @@
+{
+  "name": "bob-plugin-breeze",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-thought, multi-protocol AI translation plugin for Bob (macOS) with auto URL completion, lowest-effort reasoning auto-detection, upstream model discovery, and native dictionary cards.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "node scripts/build.mjs",
+    "package": "node scripts/package.mjs",
+    "smoke:jsc": "node scripts/jsc-smoke.mjs",
+    "verify": "npm run typecheck && npm test && npm run package && npm run smoke:jsc"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.7"
+  }
+}

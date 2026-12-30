@@ -1,0 +1,170 @@
+{
+  "identifier": "com.breeze.bob.translator",
+  "version": "1.0.0",
+  "category": "translate",
+  "name": "Breeze",
+  "summary": "零思考极简 AI 翻译插件：自动补全接口、最低思考提速、上游模型查询与原生词典卡片",
+  "author": "pipi242526",
+  "homepage": "https://github.com/pipi242526/bob-plugin-breeze",
+  "appcast": "https://raw.githubusercontent.com/pipi242526/bob-plugin-breeze/main/appcast.json",
+  "minBobVersion": "1.15.0",
+  "icon": "",
+  "icons": [
+    {
+      "identifier": "icon_fast",
+      "type": "file",
+      "filePath": "icon-fast.png"
+    },
+    {
+      "identifier": "icon_accurate",
+      "type": "file",
+      "filePath": "icon-accurate.png"
+    },
+    {
+      "identifier": "icon_polish",
+      "type": "file",
+      "filePath": "icon-polish.png"
+    },
+    {
+      "identifier": "icon_dict",
+      "type": "file",
+      "filePath": "icon-dict.png"
+    }
+  ],
+  "options": [
+    {
+      "identifier": "mode",
+      "type": "menu",
+      "title": "任务模式",
+      "desc": "切换模式自动更新名称、图标与内置提示词",
+      "defaultValue": "fast",
+      "isKeyOption": true,
+      "menuValues": [
+        {
+          "title": "快速翻译",
+          "value": "fast",
+          "defaultPluginIconIdentifier": "icon_fast",
+          "defaultPluginName": "Breeze 快译"
+        },
+        {
+          "title": "精准翻译",
+          "value": "accurate",
+          "defaultPluginIconIdentifier": "icon_accurate",
+          "defaultPluginName": "Breeze 精译"
+        },
+        {
+          "title": "自然润色",
+          "value": "polish",
+          "defaultPluginIconIdentifier": "icon_polish",
+          "defaultPluginName": "Breeze 润色"
+        },
+        {
+          "title": "智能查词",
+          "value": "dict",
+          "defaultPluginIconIdentifier": "icon_dict",
+          "defaultPluginName": "Breeze 查词"
+        }
+      ]
+    },
+    {
+      "identifier": "apiKey",
+      "type": "text",
+      "title": "API Key",
+      "desc": "支持英文逗号分隔多 Key 自动故障切换",
+      "textConfig": {
+        "type": "secure",
+        "placeholderText": "填写 API Key（本地模型可留空）"
+      }
+    },
+    {
+      "identifier": "apiUrl",
+      "type": "text",
+      "title": "API 地址",
+      "desc": "自动补全路径后缀；末尾加 # 强制原样请求",
+      "textConfig": {
+        "type": "visible",
+        "placeholderText": "留空走官方；第三方填域名如 https://api.example.com"
+      }
+    },
+    {
+      "identifier": "model",
+      "type": "text",
+      "title": "模型名称",
+      "desc": "翻译框输入 @models 查可用模型，@ping 测速与思考状态",
+      "textConfig": {
+        "type": "visible",
+        "placeholderText": "如 gpt-6.1-sol / claude-sonnet-4-6 / gemini-2.5-flash"
+      }
+    },
+    {
+      "identifier": "reasoning",
+      "type": "menu",
+      "title": "思考模式",
+      "desc": "自动探测并记忆模型最低思考档位，提速且不报错",
+      "defaultValue": "off",
+      "menuValues": [
+        {
+          "title": "极速（零思考 / 最低档）",
+          "value": "off"
+        },
+        {
+          "title": "默认（跟随模型）",
+          "value": "default"
+        },
+        {
+          "title": "低",
+          "value": "low"
+        },
+        {
+          "title": "中",
+          "value": "medium"
+        },
+        {
+          "title": "高",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "identifier": "protocol",
+      "type": "menu",
+      "title": "接口协议",
+      "desc": "一般保持自动即可；第三方中转默认走 OpenAI Chat",
+      "defaultValue": "auto",
+      "menuValues": [
+        {
+          "title": "自动识别（推荐）",
+          "value": "auto"
+        },
+        {
+          "title": "OpenAI Chat",
+          "value": "openai-chat"
+        },
+        {
+          "title": "OpenAI Responses",
+          "value": "openai-responses"
+        },
+        {
+          "title": "Claude 原生",
+          "value": "anthropic"
+        },
+        {
+          "title": "Gemini 原生",
+          "value": "gemini"
+        }
+      ]
+    },
+    {
+      "identifier": "customPrompt",
+      "type": "text",
+      "title": "自定义指令",
+      "desc": "支持 $sourceLang、$targetLang、$sourceTag；不写标签也能直接输出",
+      "textConfig": {
+        "type": "visible",
+        "height": 72,
+        "keyWords": ["$sourceLang", "$targetLang", "$sourceTag"],
+        "placeholderText": "选填，留空开箱即用；填写后替换内置提示词"
+      }
+    }
+  ]
+}

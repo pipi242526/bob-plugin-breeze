@@ -1,0 +1,13 @@
+{
+  "identifier": "com.breeze.bob.translator",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "desc": "Breeze v1.0.0: 首个正式版",
+      "sha256": "0df45586371ca8fa02a69b7adb28976d82e40dee42a1429460b518d9f933ac2e",
+      "url": "https://github.com/pipi242526/bob-plugin-breeze/releases/download/v1.0.0/breeze-v1.0.0.bobplugin",
+      "minBobVersion": "1.15.0",
+      "timestamp": 1798614469105
+    }
+  ]
+}
