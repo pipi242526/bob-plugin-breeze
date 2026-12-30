@@ -4,10 +4,10 @@
     {
       "version": "1.0.1",
       "desc": "Breeze v1.0.1",
-      "sha256": "2abe28c8bceb3f5eb5d6aed5e718c799e274c84130b95b3c14012ec9eee11e4f",
+      "sha256": "342052a98b5551ed913a7ffd74a0b93f4e26e00c28ad63d53967a3c902214e2f",
       "url": "https://github.com/pipi242526/bob-plugin-breeze/releases/download/v1.0.1/breeze-v1.0.1.bobplugin",
       "minBobVersion": "1.15.0",
-      "timestamp": 1798615748692
+      "timestamp": 1798615817125
     },
     {
       "version": "1.0.0",
