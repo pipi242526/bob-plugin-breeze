@@ -20,6 +20,14 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      - name: Verify tag matches package and info.json versions
+        run: |
+          INFO_VER="v$(node -p 'require("./info.json").version')"
+          PKG_VER="v$(node -p 'require("./package.json").version')"
+          if [ "$INFO_VER" != "$GITHUB_REF_NAME" ] || [ "$PKG_VER" != "$GITHUB_REF_NAME" ]; then
+            echo "Version mismatch: tag=$GITHUB_REF_NAME info.json=$INFO_VER package.json=$PKG_VER"
+            exit 1
+          fi
       - name: Build and package .bobplugin
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}

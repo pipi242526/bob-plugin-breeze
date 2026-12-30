@@ -372,7 +372,18 @@ function runCheck7() {
             assert(!rp.error && rp.result.content.text.indexOf("已重置") !== -1, "@reset succeeds");
             assert(sandboxStore["$sandbox/compat-cache.json"] === "{}", "compat cache cleared");
             assert(sandboxStore["$sandbox/key-health.json"] === "{}", "key health cleared");
-            resolve();
+            plugin.translate({
+              text: "@help",
+              from: "auto",
+              to: "zh-Hans",
+              detectFrom: "en",
+              detectTo: "zh-Hans",
+              onCompletion: function(hp) {
+                var ht = hp && hp.result && hp.result.content ? hp.result.content.text : "";
+                assert(!hp.error && ht.indexOf("@models") !== -1 && ht.indexOf("@ping") !== -1 && ht.indexOf("@reset") !== -1 && ht.indexOf("@help") !== -1, "@help lists all commands");
+                resolve();
+              }
+            });
           }
         });
       }

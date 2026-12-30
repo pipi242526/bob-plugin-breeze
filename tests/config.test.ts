@@ -38,6 +38,14 @@ describe("resolveEndpointAndProtocol", () => {
       protocol: "openai-chat",
       endpoint: "https://api.x.ai/v1/chat/completions"
     });
+    expect(resolveEndpointAndProtocol("", "auto", "google/gemini-2.5-flash")).toMatchObject({
+      protocol: "gemini",
+      endpoint: "https://generativelanguage.googleapis.com/v1beta/models"
+    });
+    expect(resolveEndpointAndProtocol("", "auto", "anthropic/claude-sonnet-4-6")).toMatchObject({
+      protocol: "anthropic",
+      endpoint: "https://api.anthropic.com/v1/messages"
+    });
   });
 
   it("auto-completes third-party domains without duplicating /v1 or /v4", () => {

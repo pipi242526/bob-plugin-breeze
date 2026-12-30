@@ -31,6 +31,43 @@ describe("protocol adapters", () => {
     const kimiBody = adapter.buildBody(kimiCfg, prompt, { stream: true, compat: { updatedAt: 0 } });
     expect(kimiBody.thinking).toEqual({ type: "disabled" });
     expect(kimiBody.reasoning_effort).toBeUndefined();
+
+    const mimoCfg = parseConfig({ apiUrl: "https://relay.example.com", apiKey: "k", model: "xiaomi/mimo-v2.6-pro", reasoning: "off" });
+    expect(adapter.buildBody(mimoCfg, prompt, { stream: true, compat: { updatedAt: 0 } }).thinking).toEqual({ type: "disabled" });
+
+    const hyCfg = parseConfig({ apiUrl: "https://relay.example.com", apiKey: "k", model: "tencent/hy4-flash", reasoning: "off" });
+    expect(adapter.buildBody(hyCfg, prompt, { stream: true, compat: { updatedAt: 0 } }).thinking).toEqual({ type: "disabled" });
+
+    const hybridCfg = parseConfig({ apiUrl: "https://relay.example.com", apiKey: "k", model: "hybrid-model", reasoning: "off" });
+    expect(adapter.buildBody(hybridCfg, prompt, { stream: true, compat: { updatedAt: 0 } }).reasoning_effort).toBe("none");
+  });
+
+  it("sets anthropic validation max_tokens strictly greater than thinking budget_tokens", () => {
+    const adapter = getProtocolAdapter("anthropic");
+    for (const [level, budget] of [
+      ["low", 1024],
+      ["medium", 2048],
+      ["high", 4096]
+    ] as const) {
+      const cfg = parseConfig({ apiUrl: "", apiKey: "k", model: "claude-sonnet-4-6", reasoning: level });
+      const body = adapter.buildValidationBody(cfg, { updatedAt: 0 });
+      expect(body.thinking).toEqual({ type: "enabled", budget_tokens: budget });
+      expect(Number(body.max_tokens)).toBeGreaterThan(budget);
+    }
+  });
+
+  it("omits (auto) suffix in polish prompt when detectFrom is auto", () => {
+    const cfg = parseConfig({ apiUrl: "", apiKey: "k", model: "claude-sonnet-4-6", mode: "polish" });
+    const p = buildPrompt(cfg, {
+      text: "hello",
+      from: "auto",
+      to: "zh-Hans",
+      detectFrom: "auto",
+      detectTo: "zh-Hans",
+      onCompletion: () => {}
+    });
+    expect(p.system).toContain("strictly in its original language.");
+    expect(p.system).not.toContain("(auto)");
   });
 
   it("builds anthropic body omitting temperature when thinking is enabled", () => {

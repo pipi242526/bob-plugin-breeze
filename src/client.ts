@@ -91,6 +91,17 @@ function nextCompatAfterError(
     }
 
     if (
+      config.protocol === "gemini" &&
+      config.reasoning !== "off" &&
+      config.reasoning !== "default"
+    ) {
+      if (current.geminiThinkingMode !== "level_explicit") {
+        return { ...current, geminiThinkingMode: "level_explicit", updatedAt: now };
+      }
+      return { ...current, dropReasoning: true, updatedAt: now };
+    }
+
+    if (
       config.protocol === "openai-chat" &&
       THINKING_DISABLED_MODEL_RE.test(config.model) &&
       config.reasoning === "off"
@@ -132,7 +143,13 @@ function nextCompatAfterError(
 
 export function describeActiveReasoning(config: PluginConfig, compat: CompatProfile): string {
   if (config.reasoning === "default") return "默认（跟随模型）";
-  if (config.reasoning !== "off") return `手动档位 (${config.reasoning})`;
+  if (config.reasoning !== "off") {
+    if (compat.dropReasoning) return "手动档位（模型不支持思考控制，已自动忽略）";
+    if (config.protocol === "gemini" && compat.geminiThinkingMode === "level_explicit") {
+      return `手动档位 (thinkingLevel: ${config.reasoning})`;
+    }
+    return `手动档位 (${config.reasoning})`;
+  }
   if (compat.dropReasoning) return "极速 · 模型不支持思考控制（已自动忽略）";
 
   if (config.protocol === "gemini") {
@@ -411,6 +428,15 @@ async function runStreamOnce(
     } catch {
       // fall through to incomplete check below
     }
+  }
+
+  if (
+    !streamDone &&
+    !decoder.hasPending() &&
+    expectResultTag &&
+    /<\/result>\s*$/i.test(contentAccum.trim())
+  ) {
+    streamDone = true;
   }
 
   if (!streamDone || decoder.hasPending()) {

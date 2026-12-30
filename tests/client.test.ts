@@ -367,4 +367,52 @@ describe("client flows", () => {
     expect(res.error?.message).toContain("暂无可用渠道");
     expect(res.error?.addition).toContain("kimi-k3");
   });
+
+  it("falls back Gemini manual reasoning level from thinkingBudget to thinkingLevel and persists cache", async () => {
+    const { store } = installBobMocks();
+    const requestMock = vi
+      .fn()
+      .mockResolvedValueOnce({
+        response: { statusCode: 400 },
+        data: { error: { message: "thinkingBudget is not supported for this model" } }
+      })
+      .mockResolvedValueOnce({
+        response: { statusCode: 200 },
+        data: {
+          candidates: [
+            { finishReason: "STOP", content: { parts: [{ text: "<result>好的</result>" }] } }
+          ]
+        }
+      });
+    vi.stubGlobal("$http", { request: requestMock, streamRequest: vi.fn() });
+
+    const cfg = parseConfig({ apiUrl: "", apiKey: "sk-g", model: "gemini-3-flash", reasoning: "low", stream: "disable" });
+    const res = await executeTranslation(cfg, makeQuery("ok"));
+    expect(res.result?.content?.text).toBe("好的");
+    expect(requestMock.mock.calls[0]![0].body.generationConfig.thinkingConfig).toEqual({
+      thinkingBudget: 512,
+      includeThoughts: true
+    });
+    expect(requestMock.mock.calls[1]![0].body.generationConfig.thinkingConfig).toEqual({
+      thinkingLevel: "low",
+      includeThoughts: true
+    });
+    expect(store["$sandbox/compat-cache.json"]).toContain('"geminiThinkingMode":"level_explicit"');
+  });
+
+  it("accepts legacy SSE stream EOF when </result> tag is already closed", async () => {
+    installBobMocks();
+    vi.stubGlobal("$http", {
+      request: vi.fn(),
+      streamRequest: (req: { streamHandler: (c: { text: string }) => void; handler: (r: { response: { statusCode: number } }) => void }) => {
+        req.streamHandler({ text: 'data: {"choices":[{"delta":{"content":"<result>完整译文</result>"}}]}\n\n' });
+        req.handler({ response: { statusCode: 200 } });
+      }
+    });
+
+    const cfg = parseConfig({ apiUrl: "https://relay.example.com", apiKey: "sk-1", model: "gpt-4o-mini", stream: "enable" });
+    const res = await executeTranslation(cfg, makeQuery("full"));
+    expect(res.error).toBeUndefined();
+    expect(res.result?.content?.text).toBe("完整译文");
+  });
 });

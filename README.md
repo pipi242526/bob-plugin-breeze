@@ -4,6 +4,8 @@
 
 > A lightweight, MIT-licensed, zero-dependency TypeScript translation plugin for Bob with automatic URL completion, true zero-thinking / minimum-effort auto-detection, upstream model discovery, native dictionary cards, and unified dark-charcoal monochrome icons.
 
+![Breeze Preview](./docs/preview.png)
+
 ---
 
 ## 核心亮点
@@ -26,6 +28,7 @@
   - 翻译框输入 `@models`（或 `@models gpt`、`@models!` 强制刷新）实时拉取上游可用模型。
   - 输入 `@ping` 可测试延迟并查看**当前生效的思考档位**与**实测思考输出字数**。
   - 输入 `@reset` 可一键清空参数探测、模型列表与 Key 冷却缓存。
+  - 输入 `@help` 可随时查看内置命令说明卡片。
   - 遇到 404 或中转站 500/503 无可用渠道时，自动拉取列表并推荐最相近模型名。
 - **原生词典卡片（`toDict`）**：`智能查词` 模式下单词自动返回 Bob 原生词典卡片（音标自动去重斜杠、兼容 Markdown 加粗/列表符号、支持片假名 `ヵ・`、日语读音、常用搭配、例句、用法），整句走高速流式翻译。
 - **稳定 & 隐私**：多字节 UTF-8 断包优先字节解码、大小写不敏感 `<result>`/`<think>`/`<thinking>` 提取、空流中断自动切换非流式重试、自动清理网页取词 `￼`、强化粘连标题自动分段、**零原文/Key 日志**。
@@ -36,7 +39,7 @@
 
 ## 安装方式
 
-1. 前往 [Releases](https://github.com/pipi242526/bob-plugin-breeze/releases/latest) 下载最新的 `breeze-v1.0.0.bobplugin`。
+1. 前往 [Releases](https://github.com/pipi242526/bob-plugin-breeze/releases/latest) 下载最新的 `.bobplugin` 安装包。
 2. 双击文件即可自动导入 **Bob（≥ 1.15.0）**。
 3. 在 **偏好设置 → 服务 → 文本翻译 → 添加 → Breeze** 中选择任务模式，填入 API Key（以及可选的 API 地址与模型名称）即可使用。
 4. 支持 Bob 应用内通过根目录 `appcast.json` 自动检查更新。

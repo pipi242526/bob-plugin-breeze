@@ -10,7 +10,7 @@ import type {
 } from "../types";
 import { buildOpenAiAuthHeaders, parseStandardModelsList, readOpenAiStyleError } from "./shared";
 
-export const THINKING_DISABLED_MODEL_RE = /(?:^|\/)(?:deepseek|qwen|glm|kimi|moonshot|minimax|doubao|seed)/i;
+export const THINKING_DISABLED_MODEL_RE = /(?:^|\/)(?:deepseek|qwen|glm|kimi|moonshot|minimax|doubao|seed|mimo|hunyuan|hy\d)/i;
 const BAD_FINISH_REASONS = new Set([
   "aborted",
   "content_filter",

@@ -105,6 +105,24 @@ export function pluginValidate(completion: (result: BobValidatePayload) => void)
 export function translate(query: BobQuery): void {
   const trimmed = query.text.trim();
 
+  if (/^[/!@:]help$/i.test(trimmed)) {
+    renderMarkdownReply(
+      query,
+      [
+        "### Breeze 内置命令",
+        "- `@models`：拉取上游可用模型（5 分钟缓存）",
+        "- `@models 关键词`：按关键词筛选模型（如 `@models gpt`）",
+        "- `@models!`：忽略缓存强制刷新上游模型列表",
+        "- `@ping`：测试连通性、响应耗时、生效思考档与思考字数",
+        "- `@reset`：清空参数探测、模型列表与多 Key 冷却缓存",
+        "- `@help`：显示本帮助卡片",
+        "",
+        "> 推荐使用 `@` 前缀；同时兼容 `/`、`!`、`:`（Bob 默认会吞掉前导 `/`）。"
+      ].join("\n")
+    );
+    return;
+  }
+
   if (/^[/!@:]reset$/i.test(trimmed)) {
     clearAllCaches();
     renderMarkdownReply(

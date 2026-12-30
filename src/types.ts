@@ -161,7 +161,7 @@ export interface CompatProfile {
   dropReasoning?: boolean;
   reasoningOffValue?: "none" | "minimal" | "low";
   thinkingStyle?: "disabled" | "enable_thinking_false" | "effort_none" | "effort_low";
-  geminiThinkingMode?: "budget_0" | "level_minimal" | "level_low";
+  geminiThinkingMode?: "budget_0" | "level_minimal" | "level_low" | "level_explicit";
   dropTemperature?: boolean;
   updatedAt: number;
 }

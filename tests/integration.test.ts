@@ -125,6 +125,22 @@ describe("plugin entry integration", () => {
       });
     });
     expect(bangPingPayload.result?.content?.text).toContain("连通性测试通过");
+
+    const helpPayload = await new Promise<BobCompletionPayload>((resolve) => {
+      translate({
+        text: "@help",
+        from: "auto",
+        to: "zh-Hans",
+        detectFrom: "en",
+        detectTo: "zh-Hans",
+        onCompletion: resolve
+      });
+    });
+    const helpText = helpPayload.result?.content?.text ?? "";
+    expect(helpText).toContain("@models");
+    expect(helpText).toContain("@ping");
+    expect(helpText).toContain("@reset");
+    expect(helpText).toContain("@help");
   });
 
   it("reports clear incomplete-stream error when connection drops before completion", async () => {

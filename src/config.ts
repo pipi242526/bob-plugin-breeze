@@ -90,31 +90,35 @@ export function joinUrl(base: string, query: string): string {
 
 function getOfficialRoute(model: string): { base: string; protocol: ProtocolId } {
   const lower = cleanInput(model).toLowerCase();
-  if (lower.startsWith("claude-")) {
+  const bare = lower.replace(
+    /^(?:openai|anthropic|google|deepseek|zhipu|moonshot|qwen|alibaba|x-ai|xai|minimax)\//,
+    ""
+  );
+  if (bare.startsWith("claude-")) {
     return { base: "https://api.anthropic.com/v1/messages", protocol: "anthropic" };
   }
-  if (lower.startsWith("gemini-")) {
+  if (bare.startsWith("gemini-")) {
     return { base: "https://generativelanguage.googleapis.com/v1beta/models", protocol: "gemini" };
   }
-  if (lower.startsWith("deepseek-")) {
+  if (bare.startsWith("deepseek-")) {
     return { base: "https://api.deepseek.com/v1/chat/completions", protocol: "openai-chat" };
   }
-  if (lower.startsWith("glm-")) {
+  if (bare.startsWith("glm-")) {
     return { base: "https://open.bigmodel.cn/api/paas/v4/chat/completions", protocol: "openai-chat" };
   }
-  if (lower.startsWith("kimi-") || lower.startsWith("moonshot-")) {
+  if (bare.startsWith("kimi-") || bare.startsWith("moonshot-")) {
     return { base: "https://api.moonshot.cn/v1/chat/completions", protocol: "openai-chat" };
   }
-  if (lower.startsWith("qwen")) {
+  if (bare.startsWith("qwen")) {
     return {
       base: "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
       protocol: "openai-chat"
     };
   }
-  if (lower.startsWith("grok-")) {
+  if (bare.startsWith("grok-")) {
     return { base: "https://api.x.ai/v1/chat/completions", protocol: "openai-chat" };
   }
-  if (lower.startsWith("minimax-")) {
+  if (bare.startsWith("minimax-")) {
     return { base: "https://api.minimax.io/v1/chat/completions", protocol: "openai-chat" };
   }
   return { base: "https://api.openai.com/v1/chat/completions", protocol: "openai-chat" };

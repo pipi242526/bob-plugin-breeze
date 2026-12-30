@@ -90,6 +90,11 @@ function buildGenerationConfig(
           genCfg.thinkingConfig = { thinkingBudget: 0 };
           break;
       }
+    } else if (compat.geminiThinkingMode === "level_explicit") {
+      genCfg.thinkingConfig = {
+        thinkingLevel: config.reasoning,
+        includeThoughts: true
+      };
     } else {
       genCfg.thinkingConfig = {
         thinkingBudget: THINKING_BUDGETS[config.reasoning],

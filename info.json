@@ -1,6 +1,6 @@
 {
   "identifier": "com.breeze.bob.translator",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "translate",
   "name": "Breeze",
   "summary": "零思考极简 AI 翻译插件：自动补全接口、最低思考提速、上游模型查询与原生词典卡片",

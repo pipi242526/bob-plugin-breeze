@@ -96,9 +96,13 @@ export const anthropicAdapter: ProtocolAdapter = {
 
   buildValidationBody(config: PluginConfig, compat: CompatProfile): Record<string, unknown> {
     const { thinking, enabled } = buildThinkingConfig(config, compat);
+    const budget =
+      enabled && config.reasoning !== "off" && config.reasoning !== "default"
+        ? THINKING_BUDGETS[config.reasoning]
+        : 0;
     const base: Record<string, unknown> = {
       model: config.model,
-      max_tokens: enabled ? 2048 : 16,
+      max_tokens: enabled ? Math.max(2048, budget + 256) : 16,
       messages: [{ role: "user", content: "Reply with OK." }]
     };
     if (thinking) base.thinking = thinking;
